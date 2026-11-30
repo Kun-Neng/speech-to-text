@@ -1,0 +1,36 @@
+<main class="recorder">
+  <h1>Speech to Text</h1>
+
+  <div class="controls">
+    <label>
+      語言
+      <select [value]="lang()" (change)="lang.set($any($event.target).value)" [disabled]="stt.isBusy()">
+        @for (l of languages; track l) {
+          <option [value]="l">{{ l }}</option>
+        }
+      </select>
+    </label>
+
+    <button type="button" (click)="toggle()" [disabled]="stt.status() === 'transcribing'">
+      {{ stt.status() === 'recording' ? '停止並轉錄' : '開始錄音' }}
+    </button>
+
+    <label class="file">
+      或上傳音訊檔
+      <input type="file" accept="audio/*" (change)="onFile($event)" [disabled]="stt.isBusy()" />
+    </label>
+  </div>
+
+  <p class="status">
+    狀態：{{ stt.status() }}
+    @if (stt.progress(); as p) {
+      （{{ p.done }} / {{ p.total }} 段）
+    }
+  </p>
+
+  @if (stt.error(); as err) {
+    <p class="error">{{ err }}</p>
+  }
+
+  <textarea readonly rows="10" [value]="stt.transcript()"></textarea>
+</main>

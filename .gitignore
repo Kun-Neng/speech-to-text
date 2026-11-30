@@ -1,0 +1,28 @@
+# 依賴與建置產物
+node_modules/
+dist/
+coverage/
+
+# 環境變數（含 token / API key）；範本 .env.example 要進版控
+.env
+.env.*
+!.env.example
+
+# 本機模型（llama.cpp GGUF，數 GB）
+infra/llama-cpp/models/
+*.gguf
+*.part
+
+# 測試音訊（tools/make-test-audio.ps1 產生、或自行錄製）；文字稿 *.txt 保留
+samples/**/*.wav
+samples/**/*.mp3
+samples/**/*.m4a
+samples/**/*.flac
+samples/**/*.ogg
+samples/**/*.opus
+samples/**/*.webm
+
+# 系統 / 編輯器
+*.log
+.DS_Store
+Thumbs.db

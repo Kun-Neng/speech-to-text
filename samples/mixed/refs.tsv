@@ -1,0 +1,6 @@
+# 中英夾雜（台灣常見用語）；格式：檔名<Tab>正確文字（數字寫阿拉伯數字）。TTS 音檔用 make-test-audio.ps1 -RefsFile samples\mixed\refs.tsv -Voice <語音> 產生在 <語音>/ 子資料夾
+01.wav	我們下午3點開個meeting，討論一下這個project的schedule。
+02.wav	這個bug我已經fix了，等一下會push到GitHub。
+03.wav	請把報告用email寄給我，記得附上PDF檔案。
+04.wav	我們用Angular做前端，後端是Node.js和TypeScript。
+05.wav	明天的demo改到online，連結我會貼在Slack。

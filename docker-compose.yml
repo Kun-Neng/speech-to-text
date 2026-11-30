@@ -1,0 +1,29 @@
+# 用 vLLM 架設 Gemma 4 E4B（含音訊），提供 OpenAI 相容 API
+# 需求：NVIDIA GPU（E4B BF16 權重約 18GB，建議 24GB VRAM），已安裝 nvidia-container-toolkit
+# VRAM 不足（例如 8GB 顯卡）改用 infra/llama-cpp/start.ps1（Gemma 4 E2B QAT GGUF）
+# 用法：複製 .env.example 為 .env（填 HF_TOKEN）→ docker compose up -d
+# API：http://localhost:8000/v1（後端以 VLLM_BASE_URL 指向這裡）
+services:
+  gemma:
+    build:
+      context: ./infra/vllm
+    image: stt-vllm-gemma4:local
+    command: >
+      ${VLLM_MODEL:-google/gemma-4-E4B-it}
+      --max-model-len 8192
+      --limit-mm-per-prompt '{"audio": 1}'
+    ports:
+      - "8000:8000"
+    environment:
+      - HF_TOKEN=${HF_TOKEN}
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ipc: host
+    restart: unless-stopped

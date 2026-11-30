@@ -1,0 +1,2 @@
+# shell 腳本在 Linux 執行，必須是 LF（CRLF 會出現 $'\r': command not found）
+*.sh text eol=lf
